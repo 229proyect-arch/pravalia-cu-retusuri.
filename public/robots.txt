@@ -1,0 +1,6 @@
+# Versión de demostración: no indexar hasta que el propietario apruebe la web.
+# Al publicar la versión definitiva, sustituir por:
+#   User-agent: *
+#   Allow: /
+User-agent: *
+Disallow: /

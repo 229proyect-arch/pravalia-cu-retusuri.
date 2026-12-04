@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+/* ── Brand tokens ─────────────────────────────────────────── */
+@theme {
+  --color-ivory: #f7f5f0;
+  --color-sand: #e9e3d9;
+  --color-ink: #24231f;
+  --color-umber: #786653;
+  --color-mist: #a7a39c;
+  /* darker umber for small text on sand (AA contrast) */
+  --color-umber-deep: #5f5041;
+
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  ::selection {
+    background: var(--color-umber);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-umber);
+    outline-offset: 4px;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ── Editorial helpers ────────────────────────────────────── */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+/* hairline rule */
+@utility rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+/* ── Motion ───────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 1s var(--ease-editorial),
+    transform 1.2s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* image curtain: the frame opens upward, the photo settles */
+.reveal-img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-img img {
+  transform: scale(1.12);
+  transition: transform 2s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-img.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-img.is-visible img {
+  transform: scale(1);
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-img {
+  animation: hero-settle 2.8s var(--ease-editorial) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 1.3s var(--ease-editorial) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 1.4s var(--ease-editorial) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-editorial) infinite;
+}
+
+/* underline that draws in on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.6s var(--ease-editorial);
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+.link-draw[aria-current='true'] {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-img,
+  .reveal-img img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .hero-img,
+  .rise,
+  .fade-in,
+  .marquee-track,
+  .scroll-cue {
+    animation: none;
+  }
+}
